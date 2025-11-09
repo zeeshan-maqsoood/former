@@ -1,0 +1,26 @@
+{
+  "name": "form-submission-frontend",
+  "version": "1.0.0",
+  "description": "Modern form submission frontend with vanilla JavaScript",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "npx http-server -p 8000 -o",
+    "dev": "npx live-server --port=8000 --open=/",
+    "test": "echo \"No tests configured yet\" && exit 0"
+  },
+  "keywords": [
+    "form",
+    "submission",
+    "vanilla-javascript",
+    "flask-integration"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/form-frontend.git"
+  },
+  "devDependencies": {},
+  "dependencies": {}
+}

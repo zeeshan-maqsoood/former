@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Submission App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="32" height="32" rx="8" fill="url(#gradient)"/>
+                    <path d="M16 8L20 12H18V20H14V12H12L16 8Z" fill="white"/>
+                    <path d="M10 22H22V24H10V22Z" fill="white"/>
+                    <defs>
+                        <linearGradient id="gradient" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#667eea"/>
+                            <stop offset="1" stop-color="#764ba2"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1>Form Submission</h1>
+            </div>
+            <button class="view-submissions-btn" id="viewSubmissionsBtn">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 4H17M3 10H17M3 16H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                View Submissions
+            </button>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Form Card -->
+            <div class="card form-card" id="formCard">
+                <div class="card-header">
+                    <h2>Submit Your Information</h2>
+                    <p>Please fill out the form below to submit your details.</p>
+                </div>
+
+                <form id="submissionForm" class="form">
+                    <div class="form-group">
+                        <label for="name" class="form-label">
+                            Full Name
+                            <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            name="name" 
+                            class="form-input" 
+                            placeholder="Enter your full name"
+                            required
+                        >
+                        <span class="error-message" id="nameError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="form-label">
+                            Email Address
+                            <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            class="form-input" 
+                            placeholder="your.email@example.com"
+                            required
+                        >
+                        <span class="error-message" id="emailError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age" class="form-label">
+                            Age
+                            <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="number" 
+                            id="age" 
+                            name="age" 
+                            class="form-input" 
+                            placeholder="Enter your age"
+                            min="1"
+                            max="150"
+                            required
+                        >
+                        <span class="error-message" id="ageError"></span>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <span class="btn-text">Submit Form</span>
+                        <span class="btn-loader" style="display: none;">
+                            <svg class="spinner" viewBox="0 0 50 50">
+                                <circle class="path" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
+                            </svg>
+                        </span>
+                    </button>
+                </form>
+
+                <!-- Success Message -->
+                <div class="message success-message" id="successMessage" style="display: none;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                        <path d="M8 12L11 15L16 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div>
+                        <strong>Success!</strong>
+                        <p id="successText">Your form has been submitted successfully.</p>
+                    </div>
+                </div>
+
+                <!-- Error Message -->
+                <div class="message error-message-box" id="errorMessage" style="display: none;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                        <path d="M12 8V12M12 16H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <div>
+                        <strong>Error!</strong>
+                        <p id="errorText">Something went wrong. Please try again.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submissions List Card -->
+            <div class="card submissions-card" id="submissionsCard" style="display: none;">
+                <div class="card-header">
+                    <h2>All Submissions</h2>
+                    <button class="back-btn" id="backToFormBtn">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 16L6 10L12 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Back to Form
+                    </button>
+                </div>
+
+                <div class="submissions-stats" id="submissionsStats">
+                    <div class="stat-card">
+                        <span class="stat-value" id="totalCount">0</span>
+                        <span class="stat-label">Total Submissions</span>
+                    </div>
+                </div>
+
+                <div class="submissions-list" id="submissionsList">
+                    <div class="loading">Loading submissions...</div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with Flask + Pandas | Deployed on PythonAnywhere & Cloudflare Pages</p>
+            <p class="api-status">
+                API Status: <span id="apiStatus" class="status-indicator">Checking...</span>
+            </p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
