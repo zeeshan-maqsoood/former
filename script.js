@@ -7,7 +7,7 @@ const API_CONFIG = {
     // For local development
     LOCAL_URL: 'http://localhost:5000',
     // For production - Replace with your PythonAnywhere URL
-    PRODUCTION_URL: 'https://your-username.pythonanywhere.com',
+    PRODUCTION_URL: 'https://pythonsfsdfsdfsdfsdfsdf.pythonanywhere.com',
     // Automatically detect environment
     get BASE_URL() {
         // Use production URL if deployed, otherwise use local
